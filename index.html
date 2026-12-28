@@ -254,8 +254,9 @@ $("tema").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 poeTema(tema);
 
 let DATA=null,rows=[],fonte="local";
-const st={fin:"",raca:"",sexo:"",q:"",sk:"valor",sd:-1};
-try{const s=JSON.parse(localStorage.getItem("pautaGadoFiltro")||"{}");Object.assign(st,s)}catch(e){}
+// a página sempre abre em Cria e Nelore; só a ordem da lista é lembrada
+const st={fin:"cria",raca:"Nelore",sexo:"",q:"",sk:"valor",sd:-1};
+try{const s=JSON.parse(localStorage.getItem("pautaGadoFiltro")||"{}");if(s.sk&&s.sd){st.sk=s.sk;st.sd=s.sd}}catch(e){}
 
 // formato do dados.json: itens [{p:pcms,v:valor,f:finalidade,r:raça,s:"M"|"F",i:0..3}]
 function valid(d){return d&&Array.isArray(d.itens)&&d.itens.length>0&&d.itens.every(x=>x&&Number.isFinite(Number(x.p))&&Number.isFinite(Number(x.v))&&["cria","abate","reproducao"].includes(x.f)&&x.i>=0&&x.i<=3)}
