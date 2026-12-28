@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tiagogdf1986.github.io/pauta-gado-go/sitemap.xml
