@@ -3,16 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pauta fiscal do gado bovino em Goiás: valores por raça e idade</title>
-<meta name="description" content="Valores da pauta fiscal de gado bovino em Goiás para o ICMS, por raça, sexo, idade e finalidade (cria, abate e reprodução). Conferência diária e download em PDF.">
-<link rel="canonical" href="https://tiagogdf1986.github.io/pauta-gado-go/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Pauta fiscal do gado bovino em Goiás">
-<meta property="og:description" content="Valores da pauta fiscal de gado bovino em Goiás para o ICMS, por raça, sexo, idade e finalidade (cria, abate e reprodução). Conferência diária e download em PDF.">
-<meta property="og:url" content="https://tiagogdf1986.github.io/pauta-gado-go/">
-<meta property="og:image" content="https://tiagogdf1986.github.io/pauta-gado-go/logo.jpg">
-<link rel="icon" type="image/jpeg" href="logo.jpg">
+<title>Pauta fiscal gado bovino GO</title>
+<meta name="claude:search" content="Consulta dos valores de pauta fiscal de gado bovino em Goiás, por raça, finalidade (cria, abate, reprodução), sexo e idade. O usuário filtra e compara valores por cabeça em uma tabela com barras e usa uma calculadora que dá o valor total pela quantidade de animais. Confere a Sefaz todo dia e tem botão para atualizar na hora. Visual limpo em verde e branco, com tema claro, escuro ou automático, semelhante a uma tabela de cotações.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -50,6 +42,8 @@ header .sub{margin:10px 0 0;font-size:17px;max-width:46ch}
 .side{display:grid;gap:10px;justify-items:end;text-align:end}
 .stamp{font-size:15px;line-height:1.45}
 .stamp b{font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-inline-end:7px}
+.dot.off{background:var(--warn)}
 #upd{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--green);color:var(--on);font-weight:700}
 #upd:hover{filter:brightness(1.08)}
 #upd:disabled{opacity:.7;cursor:default}
@@ -57,8 +51,6 @@ header .sub{margin:10px 0 0;font-size:17px;max-width:46ch}
 @keyframes gira{to{transform:rotate(1turn)}}
 #updMsg{margin:0;font-size:14px;max-width:44ch}
 #updMsg:empty{display:none}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-inline-end:7px}
-.dot.off{background:var(--warn)}
 @media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr);padding-block:14px 24px}.temas{justify-self:start}.marca{gap:14px}.marca img{width:92px;padding:9px;border-radius:16px}header h1{font-size:clamp(25px,7.4vw,40px)}header .sub{font-size:16px}.side{justify-items:start;text-align:start}}
 </style>
 <header>
@@ -66,8 +58,8 @@ header .sub{margin:10px 0 0;font-size:17px;max-width:46ch}
     <div class="temas"><div class="seg" role="group" aria-label="Tema" id="tema"><button type="button" data-t="claro" aria-pressed="false">Claro</button><button type="button" data-t="escuro" aria-pressed="false">Escuro</button><button type="button" data-t="auto" aria-pressed="true">Automático</button></div></div>
     <div class="marca">
       <img id="logo" src="logo.jpg" alt="TI.AGRO Consultoria" width="420" height="444">
-      <div><h1>Pauta fiscal do gado bovino em Goiás</h1>
-      <p class="sub">Valor de referência por cabeça para o ICMS, da Secretaria da Economia</p></div>
+      <div><h1>Pauta fiscal do gado bovino</h1>
+      <p class="sub">Valor de referência por cabeça para o ICMS em Goiás, da Secretaria da Economia</p></div>
     </div>
     <div class="side">
       <div class="stamp" id="stamp"><span class="dot off"></span>Carregando dados…</div>
@@ -132,6 +124,31 @@ select:hover,input[type=search]:hover{border-color:var(--green)}
 </section>
 
 <style>
+.calc{padding-block:22px 6px}
+.calc .wrap>h2{margin-bottom:4px}
+.calc .dica{margin:0 0 12px;font-size:15px;color:var(--mute)}
+.calc .cx{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.calc input{width:100%;max-width:140px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.calc input:hover:enabled{border-color:var(--green)}
+.calc input:disabled{opacity:.45}
+.calc .mx small{margin-top:4px;overflow-wrap:anywhere}
+.calc .tot{background:var(--hero);border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.calc .tot b{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.calc .tot .btn{margin-top:10px}
+@media(max-width:760px){.calc .cx{grid-template-columns:minmax(0,1fr)}.calc .tot .btn{flex:none}}
+</style>
+<section class="calc" id="calc">
+  <div class="wrap">
+    <h2 id="cT">Calculadora</h2>
+    <p class="dica" id="cD"></p>
+    <div class="cx">
+      <table class="mx"><thead><tr><th>Quantidade por idade</th><th>Macho</th><th>Fêmea</th></tr></thead><tbody id="cB"></tbody></table>
+      <div class="tot"><span>Valor total</span><b id="cV" aria-live="polite">R$ 0,00</b><span id="cN">0 animais</span><button class="btn" id="cL" type="button">Limpar</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
 .list{padding-block:22px 40px}
 .list .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .list .acts{display:flex;gap:10px}
@@ -172,7 +189,7 @@ select:hover,input[type=search]:hover{border-color:var(--green)}
 </style>
 <section class="list">
   <div class="wrap">
-    <div class="bar"><h2>Valores por item</h2><div class="acts"><select id="ord" aria-label="Ordenar por"><option value="" hidden>Outra ordem</option><option value="valor:-1">Maior valor</option><option value="valor:1">Menor valor</option><option value="raca:1">Raça, A a Z</option><option value="ord:-1">Mais novos primeiro</option><option value="ord:1">Mais velhos primeiro</option><option value="pcms:1">PCMS</option></select><button class="btn" id="copy" type="button">Copiar tabela</button><button class="btn pri" id="pdf" type="button">Gerar PDF</button></div><p id="pdfMsg" role="status"></p></div>
+    <div class="bar"><h2>Valores por item</h2><div class="acts"><select id="ord" aria-label="Ordenar por"><option value="" hidden>Outra ordem</option><option value="valor:-1">Maior valor</option><option value="valor:1">Menor valor</option><option value="raca:1">Raça, A a Z</option><option value="ord:-1">Mais novos primeiro</option><option value="ord:1">Mais velhos primeiro</option><option value="pcms:1">PCMS</option></select><button class="btn" id="copy" type="button">Copiar tabela</button><button class="btn pri" id="pdf" type="button" hidden>Gerar PDF</button></div><p id="pdfMsg" role="status"></p></div>
     <table class="t" id="tb">
       <thead><tr><th data-k="pcms">PCMS</th><th data-k="raca">Raça</th><th data-k="fin">Finalidade</th><th data-k="sexo">Sexo</th><th data-k="ord">Idade</th><th data-k="valor">Valor por cabeça</th><th class="bw" aria-hidden="true"></th><th data-k="doc">Ato e início</th></tr></thead>
       <tbody></tbody>
@@ -190,7 +207,7 @@ footer a{color:var(--green);font-weight:600}
 <footer>
   <div class="wrap">
     <p>Fonte: <a href="https://app.powerbi.com/view?r=eyJrIjoiYzRkOTA5NmEtMWU0OC00N2IwLTgwNmQtNThmNDE1N2I1Y2EwIiwidCI6ImIzZDE4N2Y0LWE2NzEtNDQ5Yy04MDYxLTM5ZjEzNTQxYzgxNyJ9">painel da Pauta Fiscal, Secretaria da Economia de Goiás</a> (página Diversos, grupo Gado Bovino, status Vigente). Conferência automática todo dia, por volta das 7h17.</p>
-    <p>Página independente, sem vínculo com o Governo de Goiás. Valores de referência para a base de cálculo do ICMS. Confira sempre o ato normativo antes de emitir NF-e.</p>
+    <p>Valores de referência para a base de cálculo do ICMS. Confira sempre o ato normativo antes de emitir NF-e.</p>
     <p class="dev">Desenvolvido por <b>TI.AGRO Consultoria</b> com o Claude, da Anthropic.</p>
   </div>
 </footer>
@@ -249,7 +266,7 @@ const FNOME={cria:"Cria",abate:"Abate",reproducao:"Reprodução"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const fdt=iso=>{const d=new Date(iso);return isNaN(d)?"—":d.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+const fdt=iso=>{const d=new Date(iso);return isNaN(d)?"—":d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
 
 // tema: claro, escuro ou automático (segue o aparelho)
 let tema="auto";
@@ -264,10 +281,10 @@ poeTema(tema);
 
 let DATA=null,rows=[],fonte="local";
 // a página sempre abre em Cria e Nelore; só a ordem da lista é lembrada
-const st={fin:"cria",raca:"Nelore",sexo:"",q:"",sk:"valor",sd:-1};
-try{const s=JSON.parse(localStorage.getItem("pautaGadoFiltro")||"{}");if(s.sk&&s.sd){st.sk=s.sk;st.sd=s.sd}}catch(e){}
+const st={fin:"cria",raca:"Nelore",sexo:"",q:"",sk:"ord",sd:-1,v:2};
+try{const s=JSON.parse(localStorage.getItem("pautaGadoFiltro")||"{}");if(s.v===2&&s.sk&&s.sd){st.sk=s.sk;st.sd=s.sd}}catch(e){}
 
-// formato do dados.json: itens [{p:pcms,v:valor,f:finalidade,r:raça,s:"M"|"F",i:0..3}]
+// formato da base online: itens [{p:pcms,v:valor,f:finalidade,r:raça,s:"M"|"F",i:0..3}]
 function valid(d){return d&&Array.isArray(d.itens)&&d.itens.length>0&&d.itens.every(x=>x&&Number.isFinite(Number(x.p))&&Number.isFinite(Number(x.v))&&["cria","abate","reproducao"].includes(x.f)&&x.i>=0&&x.i<=3)}
 function fromItens(d){const m=new Map();for(const x of d.itens){const k=x.f+"|"+x.r+"|"+x.s;if(!m.has(k))m.set(k,[x.f,String(x.r),x.s,[null,null,null,null]]);m.get(k)[3][x.i]=[x.p,x.v]}return {...d,linhas:[...m.values()]}}
 
@@ -305,6 +322,27 @@ function filtered(){
   });
 }
 
+// calculadora: quantidade por idade e sexo x valor da pauta, na finalidade e raça dos filtros
+const qt={};
+$("cB").innerHTML=IDADES.map((id,i)=>`<tr><td>${id}</td>${[["M","Macho"],["F","Fêmea"]].map(([s,n])=>`<td><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="0" id="c${s}${i}" aria-label="Quantidade, ${n}, ${id}"><small id="s${s}${i}"></small></td>`).join("")}</tr>`).reverse().join("");
+function calcula(){
+  const ok=st.fin&&(st.raca||st.fin==="abate");
+  $("cT").textContent="Calculadora"+(ok?` · ${st.fin==="abate"?"Bovino (qualquer raça)":st.raca} · ${FNOME[st.fin]}`:"");
+  $("cD").textContent=ok?"Digite a quantidade de animais. Para mudar a raça ou a finalidade, use os filtros no início da página.":"Escolha uma finalidade e uma raça nos filtros do início da página para calcular.";
+  let n=0,t=0;
+  for(const s of ["M","F"])for(let i=0;i<4;i++){
+    const c=$("c"+s+i),r=ok&&rows.find(x=>x.fin===st.fin&&(st.fin==="abate"||x.raca===st.raca)&&x.sexo===(s==="F"?"Fêmea":"Macho")&&x.ord===i),q=qt[s+i]||0;
+    const txt=q?String(q):"";if(c.value!==txt)c.value=txt;
+    c.disabled=!r;
+    if(r){n+=q;t+=q*r.valor}
+    $("s"+s+i).textContent=!r?"—":q?"= "+brl(q*r.valor):"× "+brl(r.valor);
+  }
+  $("cV").textContent=brl(t);
+  $("cN").textContent=n.toLocaleString("pt-BR")+(n===1?" animal":" animais");
+}
+$("cB").addEventListener("input",e=>{qt[e.target.id.slice(1)]=Number(e.target.value.replace(/\D/g,""))||0;calcula()});
+$("cL").addEventListener("click",()=>{for(const k in qt)delete qt[k];calcula()});
+
 function render(){
   for(const b of $("fin").children)b.setAttribute("aria-pressed",String(b.dataset.f===st.fin));
   try{localStorage.setItem("pautaGadoFiltro",JSON.stringify(st))}catch(e){}
@@ -331,23 +369,24 @@ function render(){
     const sexos=["Macho","Fêmea"].filter(s=>src.some(r=>r.sexo===s));
     $("mxT").textContent=`Quadro por idade · ${st.fin==="abate"?"Bovino (qualquer raça)":st.raca} · ${FNOME[st.fin]}`;
     $("mx").innerHTML=`<thead><tr><th>Idade</th>${sexos.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>`+
-      IDADES.map((id,i)=>`<tr><td>${id}</td>${sexos.map(s=>{const r=src.find(x=>x.ord===i&&x.sexo===s);return r?`<td class="v">${esc(brl(r.valor))}<small>PCMS ${esc(r.pcms)}</small></td>`:"<td>—</td>"}).join("")}</tr>`).join("")+"</tbody>";
+      IDADES.map((id,i)=>`<tr><td>${id}</td>${sexos.map(s=>{const r=src.find(x=>x.ord===i&&x.sexo===s);return r?`<td class="v">${esc(brl(r.valor))}<small>PCMS ${esc(r.pcms)}</small></td>`:"<td>—</td>"}).join("")}</tr>`).reverse().join("")+"</tbody>";
   }
 
   const k=st.sk,d=st.sd;
-  list.sort((a,b)=>{const x=a[k],y=b[k];return (typeof x==="number"?x-y:String(x).localeCompare(String(y),"pt-BR"))*d||a.ord-b.ord});
-  for(const th of document.querySelectorAll(".t th[data-k]"))th.setAttribute("aria-sort",th.dataset.k===k?(d>0?"ascending":"descending"):"none");
+  list.sort((a,b)=>{const x=a[k],y=b[k];return (typeof x==="number"?x-y:String(x).localeCompare(String(y),"pt-BR"))*d||b.ord-a.ord||a.raca.localeCompare(b.raca,"pt-BR")||b.sexo.localeCompare(a.sexo,"pt-BR")});
+  for(const th of document.querySelectorAll(".t th[data-k]"))th.setAttribute("aria-sort",th.dataset.k===k?((d>0)!==(k==="ord")?"ascending":"descending"):"none");
   $("ord").value=[...$("ord").options].some(o=>o.value===k+":"+d)?k+":"+d:"";
   const top=Math.max(...rows.map(r=>r.valor),1);
   $("tb").tBodies[0].innerHTML=list.length?list.map(r=>`<tr><td>${esc(r.pcms)}</td><td>${esc(r.raca)}</td><td><span class="tag ${esc(r.fin)}">${esc(FNOME[r.fin]||r.fin)}</span></td><td>${esc(r.sexo)}</td><td><span class="m">${esc(r.sexo)} · </span>${esc(r.idade)}</td><td class="val">${esc(brl(r.valor))}</td><td class="bw" aria-hidden="true"><div class="b" style="width:${(r.valor/top*100).toFixed(1)}%"></div></td><td><span class="m">PCMS ${esc(r.pcms)} · </span>${esc(r.doc)} <small>${esc(r.ini)}</small></td></tr>`).join(""):`<tr><td colspan="8" class="empty">Nenhum item com esses filtros.</td></tr>`;
   window._list=list;
+  calcula();
 }
 
 $("fin").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.fin=b.dataset.f;render()});
 $("raca").addEventListener("change",e=>{st.raca=e.target.value;render()});
 $("sexo").addEventListener("change",e=>{st.sexo=e.target.value;render()});
 $("q").addEventListener("input",e=>{st.q=e.target.value;render()});
-document.querySelector(".t thead").addEventListener("click",e=>{const th=e.target.closest("th[data-k]");if(!th)return;if(st.sk===th.dataset.k)st.sd*=-1;else{st.sk=th.dataset.k;st.sd=th.dataset.k==="valor"?-1:1}render()});
+document.querySelector(".t thead").addEventListener("click",e=>{const th=e.target.closest("th[data-k]");if(!th)return;if(st.sk===th.dataset.k)st.sd*=-1;else{st.sk=th.dataset.k;st.sd=["valor","ord"].includes(th.dataset.k)?-1:1}render()});
 $("ord").addEventListener("change",e=>{if(!e.target.value)return;const [k,d]=e.target.value.split(":");st.sk=k;st.sd=Number(d);render()});
 $("copy").addEventListener("click",async()=>{
   const txt=["PCMS\tRaça\tFinalidade\tSexo\tIdade\tValor\tAto\tInício"].concat((window._list||[]).map(r=>[r.pcms,r.raca,FNOME[r.fin],r.sexo,r.idade,r.valor.toFixed(2).replace(".",","),r.doc,r.ini].join("\t"))).join("\n");
@@ -357,8 +396,7 @@ $("copy").addEventListener("click",async()=>{
 
 // PDF com os itens que estão na tela (mesmos filtros e ordem)
 const LIBS=[["https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js","sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/"],["https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js","sha384-Xl/CUCfJbzsngMp0CFxkmF0VW/8C160IsGujqeQlIhaGxKz2+JsIGORFqtCPeldF"]];
-let libs=null;
-const down={async save({filename,data}){const a=document.createElement("a"),u=URL.createObjectURL(data);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}};
+let libs=null,down=null;
 function carregaLibs(){
   return libs||(libs=LIBS.reduce((p,[src,integrity])=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement("script");Object.assign(s,{src,integrity,crossOrigin:"anonymous",onload:ok,onerror:()=>no({code:"libs"})});document.head.append(s)})),Promise.resolve()).catch(e=>{libs=null;throw e}));
 }
@@ -420,32 +458,64 @@ $("pdf").addEventListener("click",async()=>{
   }
   b.disabled=false;b.textContent="Gerar PDF";
 });
-
+(async()=>{try{down=await window.claude?.use?.("downloads");if(down)$("pdf").hidden=false}catch(e){}})();
 
 load(FALLBACK);
+// guarda o que foi digitado quando a página recebe uma versão nova
+try{
+  const hot=window.claude?.hot;
+  hot?.snapshot?.(()=>({qt:{...qt},st:{...st}}));
+  hot?.ready?.(d=>{if(d&&d.st){const o={...d.st};if(o.v!==2){delete o.sk;delete o.sd}Object.assign(st,o);Object.assign(qt,d.qt);load(DATA)}});
+}catch(e){}
 
-setInterval(stamp,60000);
-
-// valores do dia: arquivo dados.json, atualizado pela conferência diária
-async function busca(){
-  const r=await fetch("dados.json?t="+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw new Error("http "+r.status);
-  const d=await r.json();
-  if(!valid(d))throw new Error("dados");
-  fonte="db";load(d);
+// Botão "Atualizar agora": dispara a tarefa que lê a Sefaz; o resultado chega pelo banco (pauta/status)
+const TAREFA="trig_01Jq4a6Xqg5ByizN286WQVz9",LIMITE=20*6e4;
+let status=null,espera=null,falha="",enviando=false,semAcesso=false;
+try{espera=JSON.parse(localStorage.getItem("pautaGadoEspera")||"null")}catch(e){}
+function guardaEspera(v){espera=v;try{v?localStorage.setItem("pautaGadoEspera",JSON.stringify(v)):localStorage.removeItem("pautaGadoEspera")}catch(e){}}
+function botao(){
+  const em=status?Date.parse(status.em):NaN,lendo=!!status&&status.estado==="lendo"&&Date.now()-em<LIMITE;
+  if(espera&&status&&status.estado!=="lendo"&&String(status.em)!==espera.em)guardaEspera(null);
+  if(espera&&Date.now()-espera.t>LIMITE){guardaEspera(null);falha="A conferência não respondeu em 20 minutos. Tente de novo ou veja a tarefa agendada no Claude."}
+  const ocupado=enviando||lendo||!!espera;
+  $("upd").disabled=ocupado;$("updT").textContent=ocupado?"Atualizando…":"Atualizar agora";
+  let m="";
+  if(enviando)m="Enviando o pedido…";
+  else if(ocupado)m="Consultando a Sefaz. Leva alguns minutos e a página muda sozinha.";
+  else if(falha)m=falha;
+  else if(semAcesso)m="O botão está sem acesso à tarefa agora. Recarregue a página na conta do dono, no claude.ai.";
+  else if(status&&status.estado==="erro")m="Última tentativa ("+fdt(status.em)+") falhou: "+String(status.msg||"");
+  else if(status&&status.estado==="lendo")m="A última conferência não terminou.";
+  else if(status&&status.msg)m=String(status.msg);
+  $("updMsg").textContent=m;
 }
-busca().catch(()=>{});
-
-// "Atualizar agora": busca a última conferência publicada (a leitura da Sefaz é feita pela tarefa diária)
+const ERROS={server_not_connected:"Este botão só funciona na conta do dono da página, aberta no claude.ai.",approval_required:"Para atualizar, permita o acesso quando o Claude pedir.",consent_required:"Para atualizar, permita o acesso quando o Claude pedir.",not_granted:"Para atualizar, permita o acesso quando o Claude pedir.",cancelled:"Pedido cancelado.",rate_limited:"Muitos pedidos seguidos. Espere alguns minutos."};
 $("upd").addEventListener("click",async()=>{
-  const b=$("upd"),antes=fonte==="db"?DATA.verificado:"";
-  b.disabled=true;$("updT").textContent="Atualizando…";$("updMsg").textContent="";
+  if(enviando||espera)return;
+  falha="";enviando=true;botao();
   try{
-    await busca();
-    $("updMsg").textContent=DATA.verificado===antes?"Você já está vendo a última conferência publicada. A Sefaz é consultada uma vez por dia.":"Página atualizada com a última conferência publicada.";
-  }catch(e){$("updMsg").textContent="Não foi possível atualizar. Verifique a internet e tente de novo."}
-  b.disabled=false;$("updT").textContent="Atualizar agora";
+    const mcp=await window.claude?.use?.("mcp");
+    if(!mcp)throw {code:"server_not_connected"};
+    const antes=status?String(status.em):"";
+    await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TAREFA});
+    guardaEspera({t:Date.now(),em:antes});
+  }catch(e){falha=ERROS[e&&e.code]||"Não foi possível iniciar a atualização. Tente de novo em instantes."}
+  enviando=false;botao();
 });
+// o botão fica sempre visível; sem acesso à tarefa, aparece um aviso
+(async()=>{try{semAcesso=!(await window.claude?.use?.("mcp"))}catch(e){semAcesso=true}botao()})();
+botao();setInterval(()=>{botao();stamp()},30000);
+
+(async()=>{
+  try{
+    const db=await window.claude?.use?.("db");
+    if(!db)return;
+    db.doc("pauta/gado-bovino").onSnapshot(s=>{
+      if(s.exists){const d=s.data();if(valid(d)){fonte="db";load(d)}}
+    },()=>{});
+    db.doc("pauta/status").onSnapshot(s=>{status=s.exists?s.data():null;botao()},()=>{});
+  }catch(e){}
+})();
 }
 </script>
 </body>
