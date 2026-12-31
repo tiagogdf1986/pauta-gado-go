@@ -1,4 +1,4 @@
-{"verificado": "2026-12-31T08:35:24-03:00", "atualizado": "2026-12-22T14:25:00-03:00", "atos": {"abate": {"doc": "IN 139/2026-SIF", "inicio": "21/12/2026"}, "cria": {"doc": "IN 102/2026-SIF", "inicio": "01/09/2026"}, "reproducao": {"doc": "IN 104/2026-SIF", "inicio": "01/09/2026"}}, "itens": [
+{"verificado": "2026-12-31T16:49:24-03:00", "atualizado": "2026-12-22T14:25:00-03:00", "atos": {"abate": {"doc": "IN 139/2026-SIF", "inicio": "21/12/2026"}, "cria": {"doc": "IN 102/2026-SIF", "inicio": "01/09/2026"}, "reproducao": {"doc": "IN 104/2026-SIF", "inicio": "01/09/2026"}}, "itens": [
 {"f": "reproducao", "i": 0, "p": 1084, "r": "Tabapuã", "s": "M", "v": 10270},
 {"f": "reproducao", "i": 1, "p": 1083, "r": "Tabapuã", "s": "M", "v": 6670},
 {"f": "reproducao", "i": 2, "p": 1082, "r": "Tabapuã", "s": "M", "v": 7220},
